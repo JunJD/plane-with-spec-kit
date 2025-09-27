@@ -23,6 +23,13 @@ from .issue import (
     IssueLinkUpdateSerializer,
 )
 from .state import StateLiteSerializer, StateSerializer
+from .spec_kit import (
+    SpecificationSerializer,
+    SpecificationCreateSerializer,
+    ImplementationPlanSerializer,
+    SpecificationWorkflowHistorySerializer,
+    TaskBreakdownSerializer,
+)
 from .cycle import (
     CycleSerializer,
     CycleIssueSerializer,

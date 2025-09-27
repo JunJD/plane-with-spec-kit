@@ -39,6 +39,7 @@ INSTALLED_APPS = [
     "plane.space",
     "plane.bgtasks",
     "plane.db",
+    "plane.spec_kit",
     "plane.utils",
     "plane.web",
     "plane.middleware",

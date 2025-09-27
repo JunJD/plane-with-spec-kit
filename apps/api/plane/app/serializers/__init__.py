@@ -128,3 +128,11 @@ from .draft import (
     DraftIssueSerializer,
     DraftIssueDetailSerializer,
 )
+
+from .spec_kit import (
+    SpecificationSerializer,
+    SpecificationCreateSerializer,
+    ImplementationPlanSerializer,
+    TaskBreakdownSerializer,
+    SpecificationWorkflowHistorySerializer,
+)

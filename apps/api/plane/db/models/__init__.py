@@ -60,6 +60,16 @@ from .state import State
 from .user import Account, Profile, User
 from .view import IssueView
 from .webhook import Webhook, WebhookLog
+from .spec_kit import (
+    Specification,
+    SpecificationStatus,
+    SpecificationWorkflowStep,
+    ImplementationPlan,
+    ImplementationPlanStatus,
+    TaskBreakdown,
+    TaskBreakdownStatus,
+    SpecificationWorkflowHistory,
+)
 from .workspace import (
     Workspace,
     WorkspaceBaseModel,

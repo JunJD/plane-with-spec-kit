@@ -47,9 +47,10 @@ pnpm-debug.log*
 .turbo
 
 ## Django ##
-venv
-.venv
+venv*
+.venv*
 *.pyc
+__pycache__/
 staticfiles
 mediafiles
 .env
@@ -57,6 +58,12 @@ mediafiles
 logs/
 htmlcov/
 .coverage
+
+## 开发环境文件 ##
+frontend.log
+api.log
+.frontend.pid
+.api.pid
 
 node_modules/
 assets/dist/

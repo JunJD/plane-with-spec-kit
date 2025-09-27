@@ -5,9 +5,13 @@ import { StoreContext } from "@/lib/store-context";
 // types
 import type { IIssueDetail } from "@/plane-web/store/issue/issue-details/root.store";
 
-export const useIssueDetail = (serviceType: TIssueServiceType = EIssueServiceType.ISSUES): IIssueDetail => {
+export type IssueDetailWithId = IIssueDetail & { id?: string };
+
+export const useIssueDetail = (
+  serviceType: TIssueServiceType = EIssueServiceType.ISSUES
+): IssueDetailWithId => {
   const context = useContext(StoreContext);
   if (context === undefined) throw new Error("useIssueDetail must be used within StoreProvider");
-  if (serviceType === EIssueServiceType.EPICS) return context.issue.epicDetail;
-  else return context.issue.issueDetail;
+  if (serviceType === EIssueServiceType.EPICS) return context.issue.epicDetail as IssueDetailWithId;
+  else return context.issue.issueDetail as IssueDetailWithId;
 };

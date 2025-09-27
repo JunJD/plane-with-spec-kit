@@ -105,7 +105,10 @@ const nextConfig = {
         destination: `${posthogHost}/:path*`,
       },
     ];
-    if (process.env.NEXT_PUBLIC_ADMIN_BASE_URL || process.env.NEXT_PUBLIC_ADMIN_BASE_PATH) {
+    const adminEnabled =
+      (process.env.NEXT_PUBLIC_ENABLE_ADMIN || "false").toLowerCase() === "true";
+
+    if (adminEnabled) {
       const ADMIN_BASE_URL = process.env.NEXT_PUBLIC_ADMIN_BASE_URL || "";
       const ADMIN_BASE_PATH = process.env.NEXT_PUBLIC_ADMIN_BASE_PATH || "";
       const GOD_MODE_BASE_URL = ADMIN_BASE_URL + ADMIN_BASE_PATH;

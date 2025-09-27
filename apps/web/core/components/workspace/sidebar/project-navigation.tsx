@@ -4,7 +4,7 @@ import React, { FC, useCallback, useMemo } from "react";
 import { observer } from "mobx-react";
 import Link from "next/link";
 import { useParams, usePathname } from "next/navigation";
-import { FileText, Layers } from "lucide-react";
+import { FileText, Layers, FileCheck } from "lucide-react";
 import { EUserPermissionsLevel, EUserPermissions } from "@plane/constants";
 import { useTranslation } from "@plane/i18n";
 import { DiceIcon, ContrastIcon, LayersIcon, Intake } from "@plane/propel/icons";
@@ -76,6 +76,16 @@ export const ProjectNavigation: FC<TProjectItemsProps> = observer((props) => {
         sortOrder: 1,
       },
       {
+        i18n_key: "spec_kit",
+        key: "spec-kit",
+        name: "Spec Kit",
+        href: `/${workspaceSlug}/projects/${projectId}/spec-kit`,
+        icon: FileCheck,
+        access: [EUserPermissions.ADMIN, EUserPermissions.MEMBER],
+        shouldRender: true,
+        sortOrder: 2,
+      },
+      {
         i18n_key: "sidebar.cycles",
         key: "cycles",
         name: "Cycles",
@@ -83,7 +93,7 @@ export const ProjectNavigation: FC<TProjectItemsProps> = observer((props) => {
         icon: ContrastIcon,
         access: [EUserPermissions.ADMIN, EUserPermissions.MEMBER],
         shouldRender: project.cycle_view,
-        sortOrder: 2,
+        sortOrder: 3,
       },
       {
         i18n_key: "sidebar.modules",
@@ -93,7 +103,7 @@ export const ProjectNavigation: FC<TProjectItemsProps> = observer((props) => {
         icon: DiceIcon,
         access: [EUserPermissions.ADMIN, EUserPermissions.MEMBER],
         shouldRender: project.module_view,
-        sortOrder: 3,
+        sortOrder: 4,
       },
       {
         i18n_key: "sidebar.views",
@@ -103,7 +113,7 @@ export const ProjectNavigation: FC<TProjectItemsProps> = observer((props) => {
         icon: Layers,
         access: [EUserPermissions.ADMIN, EUserPermissions.MEMBER, EUserPermissions.GUEST],
         shouldRender: project.issue_views_view,
-        sortOrder: 4,
+        sortOrder: 5,
       },
       {
         i18n_key: "sidebar.pages",
@@ -113,7 +123,7 @@ export const ProjectNavigation: FC<TProjectItemsProps> = observer((props) => {
         icon: FileText,
         access: [EUserPermissions.ADMIN, EUserPermissions.MEMBER, EUserPermissions.GUEST],
         shouldRender: project.page_view,
-        sortOrder: 5,
+        sortOrder: 6,
       },
       {
         i18n_key: "sidebar.intake",
@@ -123,7 +133,7 @@ export const ProjectNavigation: FC<TProjectItemsProps> = observer((props) => {
         icon: Intake,
         access: [EUserPermissions.ADMIN, EUserPermissions.MEMBER, EUserPermissions.GUEST],
         shouldRender: project.inbox_view,
-        sortOrder: 6,
+        sortOrder: 7,
       },
     ],
     [project]

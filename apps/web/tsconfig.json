@@ -7,7 +7,9 @@
       "@/helpers/*": ["helpers/*"],
       "@/public/*": ["public/*"],
       "@/styles/*": ["styles/*"],
-      "@/plane-web/*": ["ce/*"]
+      "@/plane-web/*": ["ce/*"],
+      "@/spec-kit/*": ["core/features/spec-kit/*"],
+      "@/spec-kit-services/*": ["core/services/*"]
     },
     "plugins": [{ "name": "next" }],
     "strictNullChecks": true

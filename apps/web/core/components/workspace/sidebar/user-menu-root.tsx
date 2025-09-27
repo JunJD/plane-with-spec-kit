@@ -10,7 +10,6 @@ import { LogOut, PanelLeftDashed, Settings } from "lucide-react";
 // ui
 import { Menu, Transition } from "@headlessui/react";
 // plane imports
-import { GOD_MODE_URL } from "@plane/constants";
 import { useTranslation } from "@plane/i18n";
 import { Avatar, TOAST_TYPE, setToast } from "@plane/ui";
 import { getFileURL } from "@plane/utils";
@@ -139,17 +138,6 @@ export const UserMenuRoot = observer((props: Props) => {
                     {t("sign_out")}
                   </Menu.Item>
                 </div>
-                {isUserInstanceAdmin && (
-                  <div className="p-2 pb-0">
-                    <Link href={GOD_MODE_URL}>
-                      <Menu.Item as="button" type="button" className="w-full">
-                        <span className="flex w-full items-center justify-center rounded bg-custom-primary-100/20 px-2 py-1 text-sm font-medium text-custom-primary-100 hover:bg-custom-primary-100/30 hover:text-custom-primary-200">
-                          {t("enter_god_mode")}
-                        </span>
-                      </Menu.Item>
-                    </Link>
-                  </div>
-                )}
               </Menu.Items>
             </Transition>
           </>
